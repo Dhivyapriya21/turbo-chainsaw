@@ -13,14 +13,15 @@ npm run preview  # Preview production build
 
 ## Architecture
 
-Single-page React app with no routing, no backend, and no persistence — all state lives in `useState` in `src/App.jsx`.
+Single-page React app with no routing, no backend, and no persistence.
 
-**Data model:** Each transaction has `{ id, description, amount, type, category, date }` where `type` is `"income"` or `"expense"` and `amount` is stored as a string (not a number) — this causes a bug in the summary calculations (`reduce` concatenates instead of summing).
+**Data model:** Each transaction has `{ id, description, amount, type, category, date }` where `type` is `"income"` or `"expense"` and `amount` is a number.
 
-**State in App.jsx:**
-- `transactions` — array of transaction objects (seeded with hardcoded data)
-- Form fields: `description`, `amount`, `type`, `category`
-- Filter fields: `filterType`, `filterCategory`
+**Components:**
+- `App.jsx` — root component; owns `transactions` state (seeded with hardcoded data) and passes it down to children
+- `Summary.jsx` — receives `transactions`, computes `totalIncome`, `totalExpenses`, and `balance` internally
+- `TransactionForm.jsx` — owns form state (`description`, `amount`, `type`, `category`); calls `onAdd` prop with the new transaction object on submit
+- `TransactionList.jsx` — receives `transactions`, owns filter state (`filterType`, `filterCategory`) internally
 
 **Categories** (fixed list): `food`, `housing`, `utilities`, `transport`, `entertainment`, `salary`, `other`
 
